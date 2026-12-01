@@ -75,10 +75,14 @@ public class EmployeeRestController {
         Employee dbEmployee = employeeService.save(patchedEmployee);
         return dbEmployee;
     }
-
-    @DeleteMapping("/employee")
-    public Employee deleteEmployee(){
-        // this is temporary code
-        return null;
+// add mapping for deleting employee
+    @DeleteMapping("/employees/{employeeId}")
+    public String deleteEmployee(@PathVariable int employeeId){
+        Employee tempEmployee = employeeService.findById(employeeId);
+        if(tempEmployee == null){
+            throw new RuntimeException("No Employee found with this id - " + employeeId);
+        }
+        employeeService.deleteById(employeeId);
+        return "Deleted employee id - " + employeeId;
     }
 }

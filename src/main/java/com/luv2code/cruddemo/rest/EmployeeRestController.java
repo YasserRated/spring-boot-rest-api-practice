@@ -11,8 +11,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api")
 public class EmployeeRestController {
-    // quick and dirty solution: inject employeeDAO (using constructor injection)
-    // now refactoring this shit and injecting the employeeService instead
+
     private EmployeeService employeeService;
     private JsonMapper jsonMapper;
 
